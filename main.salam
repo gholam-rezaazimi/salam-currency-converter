@@ -1,0 +1,79 @@
+// lang: en
+
+import conv
+
+mut amount_text := "100"
+mut rate_text := "1.2"
+mut result_text := ""
+mut problem := ""
+
+func set_amount(v: str):
+    amount_text = v
+end
+
+func set_rate(v: str):
+    rate_text = v
+end
+
+func convert():
+    mut amount := 0.0
+    try:
+        amount = conv.ParseFloat(amount_text)
+    catch e:
+        problem = "Amount must be a number: " + e.message
+        ret
+    end
+    mut rate := 0.0
+    try:
+        rate = conv.ParseFloat(rate_text)
+    catch e:
+        problem = "Rate must be a number: " + e.message
+        ret
+    end
+    if amount < 0.0 or rate < 0.0:
+        problem = "Use positive numbers"
+        ret
+    end
+    problem = ""
+    result_text = conv.FormatFloatPrec(amount * rate, 2)
+end
+
+component Result:
+    if problem.Len() > 0:
+        paragraph:
+            color = "#b42318"
+            content = problem
+        end
+    else:
+        paragraph:
+            content = "Result: " + result_text
+        end
+    end
+end
+
+page:
+    title = "Currency Converter"
+    box:
+        heading:
+            size = 1
+            content = "Currency Converter"
+        end
+        paragraph: content = "Amount" end
+        input:
+            value = amount_text
+            placeholder = "100"
+            input = set_amount
+        end
+        paragraph: content = "Rate" end
+        input:
+            value = rate_text
+            placeholder = "1.2"
+            input = set_rate
+        end
+        button:
+            click = convert
+            content = "Convert"
+        end
+        Result: end
+    end
+end
