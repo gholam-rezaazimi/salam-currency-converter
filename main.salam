@@ -39,14 +39,24 @@ func convert():
 end
 
 component Result:
-    if problem.Len() > 0:
-        paragraph:
-            color = "#b42318"
-            content = problem
-        end
-    else:
-        paragraph:
-            content = "Result: " + result_text
+    box:
+        padding = 14
+        radius = 12
+        background = "#f8faff"
+        border = 1, "solid", "#e4e9f5"
+        if problem.Len() > 0:
+            paragraph:
+                margin = 0
+                color = "#b42318"
+                content = problem
+            end
+        else:
+            paragraph:
+                margin = 0
+                color = "#1b2a4a"
+                font weight = "bold"
+                content = "Result: " + result_text
+            end
         end
     end
 end
@@ -54,26 +64,75 @@ end
 page:
     title = "Currency Converter"
     box:
-        heading:
-            size = 1
-            content = "Currency Converter"
+        min height = 100vh
+        background = "#eef2ff"
+        padding = 32, 16
+        box:
+            width = 100%
+            max width = 460
+            margin = 0, "auto"
+            padding = 28
+            gap = 14
+            radius = 20
+            background = "#ffffff"
+            shadow = 0, 12, 32, "#1b2a4a1f"
+            heading:
+                size = 1
+                margin = 0
+                content = "Currency Converter"
+            end
+            paragraph:
+                margin = 0
+                color = "#5b6478"
+                font size = 14
+                content = "Enter an amount and a rate to see the converted value."
+            end
+            paragraph:
+                margin = 0
+                font weight = "semibold"
+                font size = 13
+                content = "Amount"
+            end
+            input:
+                value = amount_text
+                placeholder = "100"
+                input = set_amount
+                width = 100%
+                padding = 12, 14
+                radius = 12
+                border = 2, "solid", "#dde3f0"
+                font size = 15
+            end
+            paragraph:
+                margin = 0
+                font weight = "semibold"
+                font size = 13
+                content = "Rate"
+            end
+            input:
+                value = rate_text
+                placeholder = "1.2"
+                input = set_rate
+                width = 100%
+                padding = 12, 14
+                radius = 12
+                border = 2, "solid", "#dde3f0"
+                font size = 15
+            end
+            button:
+                click = convert
+                content = "Convert"
+                width = 100%
+                padding = 12, 18
+                radius = 12
+                border = 0
+                background = "#4f46e5"
+                color = "#ffffff"
+                font weight = "bold"
+                cursor = "pointer"
+            end
+            Result: end
         end
-        paragraph: content = "Amount" end
-        input:
-            value = amount_text
-            placeholder = "100"
-            input = set_amount
-        end
-        paragraph: content = "Rate" end
-        input:
-            value = rate_text
-            placeholder = "1.2"
-            input = set_rate
-        end
-        button:
-            click = convert
-            content = "Convert"
-        end
-        Result: end
     end
 end
+
