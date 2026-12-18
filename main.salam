@@ -7,14 +7,6 @@ mut rate_text := "1.2"
 mut result_text := ""
 mut problem := ""
 
-func set_amount(v: str):
-    amount_text = v
-end
-
-func set_rate(v: str):
-    rate_text = v
-end
-
 func convert():
     mut amount := 0.0
     try:
@@ -96,7 +88,7 @@ page:
             input:
                 value = amount_text
                 placeholder = "100"
-                input = set_amount
+                input = (v: str): amount_text = v end
                 width = 100%
                 padding = 12, 14
                 radius = 12
@@ -112,7 +104,7 @@ page:
             input:
                 value = rate_text
                 placeholder = "1.2"
-                input = set_rate
+                input = (v: str): rate_text = v end
                 width = 100%
                 padding = 12, 14
                 radius = 12
@@ -135,4 +127,3 @@ page:
         end
     end
 end
-
